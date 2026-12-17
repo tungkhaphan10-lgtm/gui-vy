@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gửi Vy ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ffd1e3,#fff0f5,#ffc1d9);
+    overflow:hidden;
+    color:#963c62;
+}
+
+.card{
+    width:90%;
+    max-width:390px;
+    padding:28px 22px;
+    border-radius:25px;
+    background:#ffffffed;
+    text-align:center;
+    box-shadow:0 10px 35px #d66b9850;
+    z-index:2;
+    animation:show .35s ease;
+}
+
+@keyframes show{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.heart{
+    font-size:48px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    50%{transform:scale(1.18)}
+}
+
+h1{font-size:25px;margin:15px 0}
+p{font-size:16px;line-height:1.6}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:12px;
+    border:0;
+    border-radius:25px;
+    background:#f17ca7;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.answer{
+    background:#ffe1ed;
+    color:#a3426a;
+}
+
+.sweet{
+    color:#e34f88;
+    font-size:19px;
+    font-weight:bold;
+    line-height:1.6;
+    margin:25px 0;
+}
+
+#progress{
+    color:#c47b99;
+    font-size:13px;
+}
+
+.floating{
+    position:fixed;
+    bottom:-30px;
+    animation:fly 6s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes fly{
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+    <div class="heart">💗</div>
+    <h1>Gửi Vy</h1>
+    <p>
+        Phong có một món quà nhỏ dành cho Vy.
+        <br>
+        Vy muốn khám phá không? 🥺
+    </p>
+    <button onclick="start()">Mở món quà 💌</button>
+</div>
+
+<script>
+const questions=[
+{
+q:"Vy thích điều gì nhất?",
+a:["Một ngày vui vẻ","Có người bên cạnh"],
+t:"Phong không cần ngày nào cũng đặc biệt, chỉ cần có Vy trong vài khoảnh khắc là đủ vui rồi. ❤️"
+},
+{
+q:"Vy có thích được ai đó quan tâm không?",
+a:["Có chứ","Tùy người thôi"],
+t:"Phong muốn trở thành một người có thể khiến Vy cảm thấy được quan tâm."
+},
+{
+q:"Nếu có người nhớ Vy mỗi ngày thì sao?",
+a:["Dễ thương đó","Muốn biết là ai"],
+t:"Người đó chính là Phong, người đang nghĩ về Vy khi viết những dòng này. 😳"
+},
+{
+q:"Vy có tin vào duyên số không?",
+a:["Có tin","Không chắc nữa"],
+t:"Phong không biết duyên số có thật không, nhưng Phong thấy may mắn vì đã gặp Vy."
+},
+{
+q:"Vy thích lời nói hay hành động hơn?",
+a:["Lời nói ngọt ngào","Hành động chân thành"],
+t:"Phong muốn lời nói của mình luôn đi cùng những hành động thật lòng."
+},
+{
+q:"Nếu có người muốn nghe Vy kể chuyện mỗi ngày?",
+a:["Cũng hay đó","Tùy người"],
+t:"Phong có thể không kể chuyện hay nhất, nhưng luôn sẵn lòng lắng nghe Vy."
+},
+{
+q:"Vy có thích những bất ngờ nhỏ không?",
+a:["Có luôn","Còn tùy"],
+t:"Hy vọng trang web nhỏ này cũng là một bất ngờ dễ thương dành cho Vy. 💕"
+},
+{
+q:"Vy có muốn cùng ai đó tạo kỷ niệm không?",
+a:["Có chứ","Phải xem người đó"],
+t:"Phong mong một ngày nào đó, tên Phong sẽ xuất hiện trong những kỷ niệm đẹp của Vy."
+},
+{
+q:"Vy thích được gọi bằng biệt danh dễ thương không?",
+a:["Có chứ","Ngại lắm"],
+t:"Phong đang nghĩ ra một biệt danh thật đặc biệt, nhưng chắc phải được Vy cho phép đã."
+},
+{
+q:"Theo Vy, tình cảm đẹp cần điều gì?",
+a:["Sự chân thành","Sự thấu hiểu"],
+t:"Phong nghĩ tình cảm đẹp nhất là khi cả hai được là chính mình và luôn tôn trọng nhau."
+},
+{
+q:"Nếu có người muốn tìm hiểu Vy nghiêm túc?",
+a:["Có thể thử","Cần thời gian"],
+t:"Phong không muốn vội vàng, chỉ mong có cơ hội để Vy hiểu Phong nhiều hơn."
+},
+{
+q:"Vy đoán xem Phong muốn nói gì?",
+a:["Phong thích Vy à?","Không biết nữa"],
+t:"Đúng rồi... Phong đã muốn nói điều này với Vy từ lâu rồi đó. ❤️"
+}
+];
+
+let current=0;
+let locked=false;
+let timer=null;
+
+function render(html){
+    const card=document.getElementById("card");
+    card.innerHTML=html;
+    card.style.animation="none";
+    void card.offsetWidth;
+    card.style.animation="show .35s ease";
+}
+
+function start(){
+    clearTimeout(timer);
+    current=0;
+    showQuestion();
+}
+
+function showQuestion(){
+    locked=false;
+
+    if(current>=questions.length){
+        ending();
+        return;
+    }
+
+    const item=questions[current];
+
+    render(`
+        <div class="heart">💗</div>
+        <p id="progress">CÂU ${current+1} / 12</p>
+        <h1>${item.q}</h1>
+        <button class="answer" onclick="choose(0)">${item.a[0]}</button>
+        <button class="answer" onclick="choose(1)">${item.a[1]}</button>
+    `);
+}
+
+function choose(index){
+    if(locked)return;
+    locked=true;
+
+    clearTimeout(timer);
+
+    const item=questions[current];
+
+    render(`
+        <div class="heart">💕</div>
+        <h1>Một chút lời muốn nói...</h1>
+        <div class="sweet">${item.t}</div>
+    `);
+
+    timer=setTimeout(()=>{
+        current++;
+        showQuestion();
+    },2500);
+}
+
+function ending(){
+    clearTimeout(timer);
+
+    render(`
+        <div class="heart">❤️</div>
+        <h1>Vy ơi...</h1>
+        <p>
+            Qua 12 câu hỏi, Phong có một điều
+            muốn nói thật lòng.
+        </p>
+        <h1>PHONG THÍCH VY 💗</h1>
+        <p>
+            Phong mong có cơ hội được tìm hiểu Vy,
+            quan tâm Vy và cùng nhau tạo nên
+            những kỷ niệm thật đẹp.
+        </p>
+        <h2>Vy cho Phong cơ hội nhé? 🥺</h2>
+        <button onclick="yes()">Đồng ý 💖</button>
+        <button class="answer" onclick="no()">Cho Phong thêm thời gian nhé</button>
+    `);
+}
+
+function yes(){
+    render(`
+        <div class="heart">💞</div>
+        <h1>Phong vui lắm!</h1>
+        <p>Cảm ơn Vy đã cho Phong cơ hội.</p>
+        <h1>Phong ❤️ Vy</h1>
+    `);
+}
+
+function no(){
+    render(`
+        <div class="heart">🌷</div>
+        <h1>Không sao đâu Vy!</h1>
+        <p>Phong tôn trọng cảm xúc của Vy. Cảm ơn Vy đã đọc đến đây nhé.</p>
+        <h2>Chúc Vy luôn vui vẻ ❤️</h2>
+    `);
+}
+
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="floating";
+    h.textContent=["💗","💕","💖","❤️"][Math.floor(Math.random()*4)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(16+Math.random()*18)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
